@@ -63,6 +63,7 @@
           "required": false,
           "placeholder": "/MyDrive/Movies",
           "default": "/MyDrive/Movies",
+          "presets": ["/MyDrive/Movies", "/MyDrive/Series", "/MyDrive/Anime"],
           "description": "Target Drive folder scanned by the Stream Movies capability."
         },
         {
