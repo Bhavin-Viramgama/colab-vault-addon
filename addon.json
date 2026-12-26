@@ -57,6 +57,15 @@
           "description": "Optional display title (used as series title when unpacking .zip/.rar episodes)."
         },
         {
+          "id": "save_target",
+          "label": "Save Location",
+          "type": "select",
+          "required": false,
+          "default": "Google Drive",
+          "options": ["Google Drive", "Phone Storage (Direct via Colab)"],
+          "description": "Upload to Google Drive or download directly to phone via Colab without encryption."
+        },
+        {
           "id": "destination",
           "label": "Google Drive Folder",
           "type": "text",
