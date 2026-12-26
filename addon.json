@@ -61,9 +61,13 @@
           "label": "Save Location",
           "type": "select",
           "required": false,
-          "default": "Google Drive",
-          "options": ["Google Drive", "Phone Storage (Direct via Colab)"],
-          "description": "Upload to Google Drive or download directly to phone via Colab without encryption."
+          "default": "Google Drive (Encrypted)",
+          "options": [
+            "Google Drive (Encrypted)",
+            "Google Drive (No Encryption)",
+            "Phone Storage (Direct via Colab)"
+          ],
+          "description": "Save encrypted to Vault Drive, plain to Google Drive (no encryption), or directly to phone storage via Colab."
         },
         {
           "id": "destination",
