@@ -1,10 +1,24 @@
 {
+  "schemaVersion": 2,
   "id": "colab-vault-addon",
   "name": "Movies & Series Vault",
-  "description": "Two-part community addon: (1) Download & AES-256 encrypt movies/series into Google Drive, and (2) Stream decrypted AES-128 HLS movies & anime directly from Colab.",
-  "version": "1.0.0",
+  "description": "Two-part community addon: (1) Download & optionally AES-256 encrypt movies/series into Google Drive or phone storage, and (2) Stream decrypted AES-128 HLS movies & anime directly from Colab.",
+  "version": "2.0.0",
   "author": "Bhavin-Viramgama (Community)",
   "icon": "movie",
+  "permissions": [
+    "colab.exec",
+    "drive.file",
+    "storage.download",
+    "secrets.vault",
+    "local.proxy"
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "files": {
+      "templates/movie-downloader/entrypoint.py": "67b3a0de1e1c23fe2ebf35598e847b3016cdc42a989d379dada6c95881b78f05"
+    }
+  },
   "capabilities": [
     {
       "id": "vault-stream",
@@ -39,6 +53,16 @@
       "icon": "movie",
       "executionType": "colab",
       "runtimeRequired": true,
+      "entrypoint": "templates/movie-downloader/entrypoint.py",
+      "scriptPath": "templates/movie-downloader/entrypoint.py",
+      "ctaLabel": "Start Vault Download",
+      "secretPrompt": {
+        "key": "passphrase",
+        "label": "Vault Passphrase (Required for Encryption)",
+        "description": "Used to derive your zero-knowledge AES-256-GCM key.",
+        "visibleWhen": { "save_target": "Google Drive (Encrypted)" }
+      },
+      "permissions": ["colab.exec", "drive.file", "storage.download", "secrets.vault"],
       "inputs": [
         {
           "id": "url",
@@ -77,6 +101,7 @@
           "placeholder": "/MyDrive/Movies",
           "default": "/MyDrive/Movies",
           "presets": ["/MyDrive/Movies", "/MyDrive/Series", "/MyDrive/Anime"],
+          "visibleWhen": { "save_target": "!~Phone" },
           "description": "Target Drive folder scanned by the Stream Movies capability."
         },
         {
@@ -85,6 +110,7 @@
           "type": "boolean",
           "required": false,
           "default": "true",
+          "visibleWhen": { "save_target": "Google Drive (Encrypted)" },
           "description": "Encrypts titles, metadata, and streamable 4 MB AES-256-GCM blocks so Google Drive cannot scan or open your videos."
         },
         {
